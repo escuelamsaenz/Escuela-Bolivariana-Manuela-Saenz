@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Actividades</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #82a1d4; padding: 50px; }
+    .container-flex { display: flex; gap: 20px; align-items: flex-start; max-width: 1200px; margin: auto; }
+    form, .activities-panel { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); flex: 1; }
+    label { display: block; margin: 12px 0 4px; }
+    input, select, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { margin-top: 18px; width: 100%; padding: 10px; background: #1976d2; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #0d5bb2; }
+    .msg { margin-top: 12px; font-size: .9em; }
+    .ok { color: green; }
+    .error { color: red; }
+
+    /* Estilos para el panel de actividades */
+    .activities-panel h3 { margin-top: 0; color: #365493; }
+    #panelMensaje { margin-top: 15px; font-weight: bold; }
+    #activitiesTable { width: 100%; margin-top: 15px; border-collapse: collapse; }
+    #activitiesTable th, #activitiesTable td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    #activitiesTable th { background-color: #f2f2f2; }
+    .delete-btn { background: #e53935; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+    .delete-btn:hover { background: #c62828; }
+
+    /* Estilos responsive para telefonos */
+    @media (max-width: 768px) {
+      body { padding: 20px; }
+      .container-flex {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .container-flex form, .container-flex .activities-panel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-flex">
+  <form id="registroForm">
+    <h2>Registro de Actividades Escolares</h2>
+
+    <label for="actividades_culturales">Actividades Culturales</label>
+    <textarea id="actividades_culturales" name="actividades_culturales" rows="3" placeholder="Ej: Baile de joropo"></textarea>
+
+    <label for="actividades_educativas">Actividades Educativas</label>
+    <textarea id="actividades_educativas" name="actividades_educativas" rows="3" placeholder="Ej: Charla sobre el medio ambiente"></textarea>
+
+    <label for="horario">Horario / Fecha</label>
+    <input type="text" id="horario" name="horario" required placeholder="Ej: Lunes 8:00 AM - 10:00 AM">
+
+    <label for="estudiantes">Estudiantes Involucrados</label>
+    <textarea id="estudiantes" name="estudiantes" rows="3" required placeholder="Ej: Estudiantes de 5to grado"></textarea>
+
+    <button type="submit">Guardar Registro</button>
+    <div id="mensaje" class="msg"></div>
+  </form>
+
+  <div class="activities-panel">
+    <h3>Actividades Recientes en Panel</h3>
+    <div id="panelMensaje"></div>
+    <table id="activitiesTable">
+      <thead>
+        <tr>
+          <th>Actividad Cultural</th>
+          <th>Actividad Educativa</th>
+          <th>Horario / Fecha</th>
+          <th>Estudiantes Involucrados</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Las filas de actividades se registrarán aquí -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('registroForm');
+const msg = document.getElementById('mensaje');
+const panelMsg = document.getElementById('panelMensaje');
+const activitiesTbody = document.querySelector('#activitiesTable tbody');
+
+let panelActivities = [];
+
+function deleteActivity(index) {
+  panelActivities.splice(index, 1);
+  renderPanelTable();
+}
+
+function renderPanelTable() {
+  activitiesTbody.innerHTML = '';
+  panelActivities.forEach((act, index) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${act.culturales || '-'}</td>
+      <td>${act.educativas || '-'}</td>
+      <td>${act.horario}</td>
+      <td>${act.estudiantes}</td>
+      <td><button class="delete-btn" onclick="deleteActivity(${index})">Eliminar</button></td>
+    `;
+    activitiesTbody.appendChild(row);
+  });
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  
+  const culturales = form.elements['actividades_culturales'].value.trim();
+  const educativas = form.elements['actividades_educativas'].value.trim();
+  const horario = form.elements['horario'].value.trim();
+  const estudiantes = form.elements['estudiantes'].value.trim();
+  
+  if (!culturales && !educativas) {
+    msg.textContent = 'Debe registrar al menos una actividad cultural o educativa.';
+    msg.className = 'msg error';
+    return;
+  }
+  
+  // Panel de vista inmediata
+  panelActivities.push({
+    culturales: culturales,
+    educativas: educativas,
+    horario: horario,
+    estudiantes: estudiantes
+  });
+  renderPanelTable();
+  form.reset();
+  msg.textContent = '';
+});
+</script>
+
+</body>
+</html>

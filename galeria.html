@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Galería de Actividades - Escuela Bolivariana Manuela Sáenz"
+    />
+    <link rel="stylesheet" href="estilos.css" />
+    <title>Galería - Escuela Bolivariana Manuela Sáenz</title>
+  </head>
+  <body>
+    <div class="government-bar">
+      <div class="container">
+        <img
+          src="images/gobierno-logo.png"
+          alt="Gobierno Bolivariano de Venezuela - Ministerio del Poder Popular para la Educación"
+          class="government-logo"
+        />
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-content">
+        <div class="header-emblem">
+          <img
+            src="images/escudo-trujillo.svg"
+            alt="Escudo del Estado Trujillo"
+            class="emblem-image"
+          />
+        </div>
+        <div class="logo">
+          <h1>Escuela Bolivariana Manuela Sáenz</h1>
+          <p class="tagline">
+            Formando ciudadanos de bien - Trujillo, Venezuela
+          </p>
+        </div>
+        <div class="header-flag">
+          <img
+            src="images/bandera1.svg"
+            alt="Bandera del Estado Trujillo"
+            class="flag-image"
+          />
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <div class="nav-container">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+        <a href="actividades.html" class="nav-link">Actividades</a>
+        <a href="horario.html" class="nav-link">Horario</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+      </div>
+    </nav>
+
+    <section class="gallery-full-section">
+      <div class="container">
+        <h2 class="section-title" id="gallery-title">Galería de Actividades</h2>
+        <div class="gallery-grid" id="gallery-content"></div>
+      </div>
+    </section>
+
+    
+    <script>
+      // Obtiene los parámetros de la URL para determinar qué galería mostrar.
+      const urlParams = new URLSearchParams(window.location.search);
+      // Extrae el valor del parámetro 'actividad'.
+      const activity = urlParams.get("actividad");
+
+      // Define un objeto 'galleries' que contiene toda la información de las diferentes galerías.
+      
+      // Cada galería tiene un título, una descripción y una lista de imágenes.
+      const galleries = {
+  
+        instalaciones: {
+          title: "Instalaciones",
+          description:
+            "Nuestras instalaciones están diseñadas para ofrecer un ambiente de aprendizaje seguro y estimulante. Contamos con aulas amplias y bien iluminadas, una biblioteca con recursos actualizados, y espacios al aire libre para el recreo y la práctica deportiva. Cada rincón de nuestra escuela está pensado para el bienestar y desarrollo integral de nuestros estudiantes.",
+          images: [
+            {url: "images/entrada banderas.jpg", alt: "Banderas" },
+            {url: "images/capilla entrada.jpg", alt: "Capilla" },
+            {url: "images/cartelera efemerides.jpg", alt: "Cartelera de efemerides" },
+            {url: "images/bienvenidos.jpg", alt: "Cartelera de bienvenida" },
+            {url: "images/aula-2.jpeg", alt: "Clase de educación básica" },
+            {url: "images/aula-3.jpeg", alt: "Estudiantes en el salón de clase",},
+            {url: "images/aula-4.jpeg", alt: "Maestra enseñando a estudiantes", },
+            {url: "images/instala1 (1).jpg", alt: "Fachada" },
+            {url: "images/instala1 (2).jpg", alt: "Entrada" },
+            {url: "images/instala1 (3).jpg", alt: "Entrada" },
+            {url: "images/instala1 (4).jpg", alt: "Entrada" },
+            {url: "images/instala1 (5).jpg", alt: "Entrada principal" },
+            {url: "images/instala1 (6).jpg", alt: "Biblioteca Victor Valera Martinez" },
+            {url: "images/instala1 (7).jpg", alt: "Entrada" },
+            {url: "images/instala1 (8).jpg", alt: "Biblioteca Victor Valera Martinez" },
+            {url: "images/instala1 (9).jpg", alt: "Biblioteca Victor Valera Martinez" },
+            {url: "images/instala1 (10).jpg", alt: "Fachada" },
+            {url: "images/instala1 (11).jpg", alt: "Biblioteca Victor Valera Martinez" },
+            {url: "images/instala1 (12).jpg", alt: "Plantas y banqueta de la entrada principal" },
+            {url: "images/instala1 (13).jpg", alt: "Parte trasera de la escuela" },
+            {url: "images/instala1 (14).jpg", alt: "Biblioteca Victor Valera Martinez" },
+            {url: "images/instala1 (15).jpg", alt: "Parte trasera de la escuela" },
+
+          ],
+
+        
+        },
+        deportes: {
+          title: "Actividades Deportivas",
+          description: "Fomentamos el desarrollo físico, la disciplina y el trabajo en equipo a través de un variado programa deportivo. Desde clases de educación física hasta competencias internas, nuestros estudiantes tienen la oportunidad de practicar diferentes deportes, mejorar su coordinación y motricidad, y aprender el valor del esfuerzo y la sana competencia.",
+          images: [
+            {url: "images/deportes-1.jpeg", alt: "Estudiante practicando educación física con conos", },
+            {url: "images/deporte2.jpg", alt: "Estudiantes en actividad deportiva con conos", },
+            {url: "images/deporte3.jpg", alt: "Clase de educación física con conos" },
+            {url: "images/deporte1.jpg", alt: "Clase de educación física con conos",},
+            {url: "images/ef (1).jpg", alt: "Maestra calculando medidas antropometricas" },
+            {url: "images/ef (2).jpg", alt: "Profedores calculando medidas antropometricas" },
+            {url: "images/ef (3).jpg", alt: "Profesor calculando medidas antropometricas",},
+            {url: "images/ef (4).jpg", alt: "Estudiante en clase de educaión física" },
+            {url: "images/ef (5).jpg", alt: "Profesora en actividad deportiva con los estudiantes",},
+            {url: "images/ef (6).jpg", alt: "Estudiante practicando educación física",},
+            {url: "images/ef (7).jpg", alt: "Profesora calculando medidas antropometricas" },
+            {url: "images/ef1 (1).jpg", alt: "Estudiantes en actividad con conos" },
+            {url: "images/ef1 (2).jpg", alt: "Estudiantes en actividad deportiva", },
+            {url: "images/ef1 (3).jpg", alt: "Profesores calculando medidas antropometricas" },
+            {url: "images/ef1 (4).jpg", alt: "Estudiante practicando educación física",},
+            {url: "images/ef1 (5).jpg", alt: "Estudiante practicando educación física",},
+            {url: "images/ef1 (6).jpg", alt: "Estudiantes en actividad de educación física" },
+            {url: "images/ef1 (7).jpg", alt: "Profesores tomando medidas antropometricas a los estudiantes",},
+            {url: "images/ef1 (8).jpg", alt: "Estudiantes en clase de educación física" },
+            {url: "images/ef1 (9).jpg", alt: "Estudiantes en clase de educación física",},
+            {url: "images/ef1 (10).jpg", alt: "Estudiante practicando educación física", },
+            {url: "images/ef2 (1).jpg", alt: "Estudiante practicando educación física",},
+            {url: "images/ef2 (2).jpg", alt: "Profesora calculando medidas antropometricas" },
+            {url: "images/ef2 (3).jpg", alt: "Estudiantes en actividad deportiva",},
+            {url: "images/ef2 (4).jpg", alt: "Estudiantes en actividad deportiva" },
+            {url: "images/ef2 (5).jpg", alt: "Estudiantes en actividad deportiva",},
+            {url: "images/edd (1).jpg", alt: "Estudiantes en actividad deportiva",},
+            {url: "images/edd (2).jpg", alt: "Estudiantes en actividad deportiva",},
+
+          ],
+        },
+        teatro: {
+          title: "Actividades Teatrales",
+          description: "El teatro es una poderosa herramienta para el desarrollo de la creatividad y la expresión. Nuestros estudiantes participan en montajes y obras que les permiten explorar sus emociones, mejorar su dicción y presencia escénica, y contar historias que reflejan nuestra cultura y valores.",
+          images: [
+            {url: "images/teatro1.jpg", alt: "Estudiantes en obra de teatro sobre ajedrez" },
+            {url: "images/teatro2.jpg", alt: "Estudiantes en obra de teatro sobre ajedrez" },
+            {url: "images/teatro3.jpg", alt: "Estudiantes en obra de teatro" },
+            {url: "images/teatro4.jpg", alt: "Estudiantes en obra de teatro sobre los indígenas" },
+            {url: "images/teatro5.jpg", alt: "Estudiantes en obra de teatro sobre los indígenas" },
+            {url: "images/teatro6.jpg", alt: "Estudiantes en obra de teatro sobre los indígenas" },
+            {url: "images/teatro7.jpg", alt: "Estudiantes en obra de teatro sobre los indígenas" },
+            {url: "images/teatro8.jpg", alt: "Obra de teatro sobre el Dr José Gregorio Hernández" },
+          ],
+        },
+
+        arte: {
+          title: "Trabajos Manuales",
+          description: "Aquí se exhiben los trabajos realizados por nuestros estudiantes, desde dibujos y pinturas hasta maquetas y artesanías. Cada trabajo es una muestra de su imaginación, paciencia y dedicación, fomentando habilidades artísticas y la motricidad de nuestros estudiantes.",
+          images: [
+            {url: "images/tm1.jpeg", alt: "Exposición"},
+            {url: "images/tm2.jpeg", alt: "Lamina sbre el carnaval"},
+            {url: "images/tm3.jpeg", alt: "Exposición"},
+            {url: "images/tm4.jpeg", alt: "Lamina sobre recursos para el aprendizaje"},
+            {url: "images/tm5.jpeg", alt: "Lamina sobre los sentidos"},
+            {url: "images/tm6.jpeg", alt: "Exposición"},
+            {url: "images/tm7.jpeg", alt: "Exposición"},
+            {url: "images/tm8.jpg", alt: "Exposición sobre el genero"},
+            {url: "images/tm9.jpg", alt: "Lamina sobre el Día Mundial de la Paz"},
+            {url: "images/tm10.jpg", alt: "Exposición sobre el genero"},
+            {url: "images/tm11.jpg", alt: "Exposición"},
+            {url: "images/tm12.jpeg", alt: "Exposición"},
+            {url: "images/tm13.jpeg", alt: "Exposición"},
+            {url: "images/tm (1).jpg", alt: "Estudiantes pintando afuera de los salones"},
+            {url: "images/tm (2).jpg", alt: "Estudiantes pintando afuera de los salones"},
+            {url: "images/tm (1).jpg", alt: "Estudiantes pintando afuera de los saloness"},
+            {url: "images/tm (2).jpg", alt: "Estudiantes pintando afuera de los salones"},
+            {url: "images/tm (2).jpg", alt: "Estudiantes pintando afuera de los salones"},
+            {url: "images/tm (3).jpg", alt: "Estudiantes pintando afuera de los salones"},
+            {url: "images/tm14.jpg", alt: "Exposición sobre el Dr José Gregorio Hernández"},
+            {url: "images/tm14.jpg", alt: "Exposición sobre el Dr José Gregorio Hernández"},
+            {url: "images/tm0 (1).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (2).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (3).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (4).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (5).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (6).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (7).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (8).jpg", alt: "Realización de libro artesanal",},
+            {url: "images/tm0 (9).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (10).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (11).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (12).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (13).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (14).jpg", alt: "Realización de libro artesanal"},
+            {url: "images/tm0 (15).jpg", alt: "Realización de libro artesanal"},
+          ],
+        },
+        musica: {
+          title: "Música",
+          description: "través de clases de canto, flauta y cuatro, nuestros estudiantes se conectan con las raíces de la música venezolana. Celebramos sus colaboraciones y su talento, fortaleciendo nuestra identidad cultural.",
+          images: [
+            {url: "images/musica1.jpg", alt: "Actividad de música con cuatro" },
+            {url: "images/musica2.jpg", alt: "Actividad de música con flauta y cuatro" },
+            {url: "images/musica3.jpg", alt: "Actividad de música con cuatro" },
+            {url: "images/msc (1).jpg", alt: "Actividad de música con cuatro y flauta" },
+            {url: "images/msc (2).jpg", alt: "Actividad de música con cuatro" },
+            {url: "images/msc (3).jpg", alt: "Actividad de música con cuatro" },
+            {url: "images/msc (4).jpg", alt: "Actividad de música con cuatro" },
+            {url: "images/msc (5).jpg", alt: "Actividad de música con cuatro y flauta" },
+            {url: "images/msc (6).jpg", alt: "Actividad de música con cuatro" },
+            {url: "images/msc (7).jpg", alt: "Actividad de música con cuatro" },
+            {url: "images/msc (8).jpg", alt: "Actividad de música con cuatro" },
+          ],
+        },
+
+        siembra: {
+          title: "Programa Manos a la Siembra",
+          description: "El programa Manos a la Siembra es una iniciativa educativa y de producción alimentaria de Venezuela, que promueve la agroecología y la soberanía alimentaria en escuelas y comunidades. Su objetivo es enseñar a cultivar alimentos de forma sostenible, integrar la siembra en el proceso educativo y fortalecer la conciencia sobre la producción local y la seguridad alimentaria.",
+          images: [
+            {url: "images/siembra-1.jpeg", alt: "Estudiantes trabajando en el huerto escolar"},
+            {url: "images/conuco.jpg", alt: "Señalización de el conuco escolar" },
+            {url: "images/siembra3.jpg", alt: "Plantas de el conuco escolar" },
+            {url: "images/siembra2.jpg", alt: "Plantas de el conuco escolar" },
+            {url: "images/siembra4.jpg", alt: "Plantas de el conuco escolar" },
+            {url: "images/conuco escolar.jpg", alt: "Señalización de el conuco escolar" },
+            {url: "images/siembra5.jpg", alt: "Planta de el conuco escolar" },
+            {url: "images/siembra6.jpg", alt: "Plantas de el conuco escolar" },
+            {url: "images/actividad ptms.jpg", alt: "Fomentación de la siembra" },
+            {url: "images/cartelera-pms.jpg", alt: "Cartelera de la Programación Manos a la Siembra" },
+            {url: "images/siembra0.jpeg", alt: "Siembra en el conuco escolar" },
+            {url: "images/cartelera-pms (2).jpg", alt: "Cartelera de la Programación Manos a la Siembra"},
+            {url: "images/siembra0.jpeg", alt: "Siembra en materos" },
+            {url: "images/mas1 (1).jpg", alt: "Siembra en botellas en la entrada"},
+            {url: "images/mas1 (2).jpg", alt: "Siembra en el conuco escolar" },
+            {url: "images/mas1 (3).jpg", alt: "Siembra en el conuco escolar"},
+            {url: "images/mas1 (4).jpg", alt: "Siembra en el conuco escolar" },
+            {url: "images/mas1 (5).jpg", alt: "Siembra en el conuco escolar"},
+            {url: "images/mas1 (6).jpg", alt: "Siembra en el conuco escolar" },
+            {url: "images/mas1 (7).jpg", alt: "Siembra en el conuco escolar"},
+            {url: "images/mas1 (8).jpg", alt: "Siembra en el conuco escolar" },
+          ],
+        },
+        convivencia: {
+          title: "Integración y Convivencia",
+          description: "Creemos en una educación que va más allá de lo académico. Se refleja los momentos de unión, amistad y celebración que fortalecen a nuestra comunidad escolar. Actividades de integración, jornadas de salud y eventos especiales son parte de nuestro día a día para construir un ambiente de respeto y armonía.",
+          images: [
+            {url: "images/misa.jpg", alt: "Misa de la comunidad escolar"},
+            {url: "images/autismo.jpg", alt: "Niños con lamina sobre el autismo"},
+            {url: "images/odontologia.jpg", alt: "Niños en actividad odontologica"},
+            {url: "images/odontologia1.jpg", alt: "Niños en actividad odontologica"},
+            {url: "images/actividadD.jpg", alt: "Actividad" },
+          ],
+        },
+        historia: {
+          title: "Historia y Cultura",
+          description: "Conectamos a nuestros estudiantes con sus raíces a través de actividades que celebran nuestra rica historia y tradiciones culturales. Desde actos cívicos hasta representaciones de fechas patrias y locales, fomentamos el amor por nuestra identidad, el respeto a nuestros símbolos y el conocimiento del pasado que nos define.",
+          images: [
+            {url: "images/hc1 (0).jpg", alt: "Estudiantes en actividad cultural"},
+            {url: "images/hc1(1).jpeg", alt: "Niños en actividad cultural"},
+            {url: "images/hc1 (2).jpeg", alt: "Niñas en actividad cultural"},
+            {url: "images/hc1 (3).jpg", alt: "Niños en actividad de historia y cultural"},
+            {url: "images/hc1 (4).jpg", alt: "Estudiantes en actividad cultural sobre los indígenas"},
+            {url: "images/hc1 (5).jpg", alt: "Estudiantes en actividad cultural sobre los indígenas"},
+            {url: "images/hc1 (6).jpg", alt: "Actividad cultural sobre los indígenas y la preservación"},
+            {url: "images/hc1 (7).jpg", alt: "Estudiantes en actividad cultural sobre los indígenas"},
+            {url: "images/hc1 (8).jpg", alt: "Estudiantes en actividad cultural sobre los indígenas"},
+            {url: "images/hc1 (9).jpg", alt: "Niños en actividad cultural"},
+            {url: "images/hc1 (10).jpg", alt: "Niños en actividad cultural"},
+            { url: "images/hc1 (11).jpg", alt: "Niños en actividad cultural" },
+          ],
+        },
+      };
+
+      
+      // Verifica si el parámetro 'actividad' existe y corresponde a una galería válida.
+      if (activity && galleries[activity]) {
+        // Obtiene los datos de la galería seleccionada.
+        const galleryData = galleries[activity];
+        // Selecciona el elemento del título de la galería.
+        const galleryTitle = document.getElementById("gallery-title");
+        // Actualiza el texto del título con el de la galería correspondiente.
+        galleryTitle.textContent = galleryData.title;
+
+        // Si la galería tiene una descripción, la crea y la inserta en el DOM.
+        if (galleryData.description) {
+          const descriptionElement = document.createElement("p");
+          descriptionElement.className = "gallery-description";
+          descriptionElement.textContent = galleryData.description;
+          // Inserta la descripción justo después del título.
+          galleryTitle.parentNode.insertBefore(
+            descriptionElement,
+            galleryTitle.nextSibling
+          );
+        }
+
+        // Selecciona el contenedor de la galería.
+        const galleryContent = document.getElementById("gallery-content");
+        // Itera sobre cada imagen de la galería de datos.
+        galleryData.images.forEach((img) => {
+          // Crea un nuevo elemento 'div' para cada imagen.
+          const imgElement = document.createElement("div");
+          imgElement.className = "gallery-item";
+          // Establece el contenido HTML del 'div' con la imagen y su descripción.
+          imgElement.innerHTML = `
+                    <img src="${img.url}" alt="${img.alt}">
+                    <div class="image-description">${img.alt}</div>
+                `;
+          // Añade el nuevo elemento de imagen al contenedor de la galería.
+          galleryContent.appendChild(imgElement);
+        });
+      } else {
+        // Si no se encuentra una actividad válida, muestra un estado por defecto.
+        document.getElementById("gallery-title").textContent =
+          "Galería General";
+        document.getElementById("gallery-content").innerHTML =
+          '<p style="text-align: center; color: var(--text-medium);">Selecciona una actividad para ver su galería</p>';
+      }
+    </script>
+
+     <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 Escuela Bolivariana Manuela Sáenz. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

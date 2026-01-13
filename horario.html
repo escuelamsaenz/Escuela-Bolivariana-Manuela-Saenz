@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Horario escolar - Escuela Bolivariana Manuela Sáenz"
+    />
+    <title>Horario - Escuela Manuela Sáenz</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <style>
+      .content-page {
+        background: var(--bg-white);
+        max-width: 900px;
+        margin: var(--spacing-xl) auto;
+        padding: var(--spacing-2xl);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 4px 6px var(--shadow);
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: var(--spacing-xl);
+        padding-bottom: var(--spacing-lg);
+        border-bottom: 2px solid var(--border);
+      }
+
+      .page-title {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        color: var(--text-dark);
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .schedule-card {
+        background: linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--primary)
+        );
+        color: white;
+        padding: var(--spacing-xl);
+        border-radius: var(--radius-lg);
+        text-align: center;
+        margin: var(--spacing-xl) 0;
+      }
+
+      .schedule-card h2 {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-md);
+      }
+
+      .schedule-card p {
+        font-size: 1.25rem;
+        margin: var(--spacing-sm) 0;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-lg);
+        margin: var(--spacing-xl) 0;
+      }
+
+      .info-card {
+        background: var(--bg-light);
+        padding: var(--spacing-lg);
+        border-radius: var(--radius-lg);
+        border-left: 4px solid var(--accent);
+      }
+
+      .info-card h3 {
+        color: var(--text-dark);
+        margin-bottom: var(--spacing-sm);
+        font-size: 1.25rem;
+      }
+
+      .info-card p {
+        color: var(--text-medium);
+        line-height: 1.6;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-top: var(--spacing-lg);
+        padding: var(--spacing-sm) var(--spacing-lg);
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        transition: background 0.2s ease;
+      }
+
+      .back-button:hover {
+        background: var(--primary-dark);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="government-bar">
+      <div class="container">
+        <img
+          src="images/gobierno-logo.png"
+          alt="Gobierno Bolivariano de Venezuela - Ministerio del Poder Popular para la Educación"
+          class="government-logo"
+        />
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-content">
+        <div class="header-emblem">
+          <img
+            src="images/escudo-trujillo.svg"
+            alt="Escudo del Estado Trujillo"
+            class="emblem-image"
+          />
+        </div>
+        <div class="logo">
+          <h1>Escuela Bolivariana Manuela Sáenz</h1>
+          <p class="tagline">
+            Formando ciudadanos de bien - Trujillo, Venezuela
+          </p>
+        </div>
+        <div class="header-flag">
+          <img
+            src="images/bandera1.svg"
+            alt="Bandera del Estado Trujillo"
+            class="flag-image"
+          />
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <div class="nav-container">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+        <a href="actividades.html" class="nav-link">Actividades</a>
+        <a href="horario.html" class="nav-link active">Horario</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+      </div>
+    </nav>
+
+    <main class="content-page">
+      <div class="page-header">
+        <h1 class="page-title">Horario Escolar</h1>
+      </div>
+
+      <div class="schedule-card">
+        <h2>Horario de Clases</h2>
+        <p><strong>Lunes a Viernes</strong></p>
+        <p>7:30 AM - 12:30 PM</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Entrada</h3>
+          <p>
+            Los estudiantes deben llegar entre las 7:15 AM y 7:30 AM. Se
+            recomienda puntualidad para aprovechar al máximo el tiempo de
+            aprendizaje.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Recreo</h3>
+          <p>
+            El recreo se realiza de 11:30 AM a 12:30 AM usualmente. Los
+            estudiantes pueden disfrutar del patio y áreas recreativas bajo
+            supervisión.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Salida</h3>
+          <p>
+            La salida es a las 12:30 PM. Los padres o representantes deben
+            recoger a los estudiantes puntualmente.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Actividades recreativas</h3>
+          <p>
+            Las actividades recreativas se realizan en las horas programadas
+            según el cronograma mensual.
+          </p>
+        </div>
+      </div>
+
+      <a href="index.html" class="back-button">← Volver al Inicio</a>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Escuela Bolivariana Manuela Sáenz. Todos los derechos
+            reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce nuestras actividades extracurriculares - Escuela Bolivariana Manuela Sáenz">
+  <title>Actividades - Escuela Manuela Sáenz</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .content-page {
+      background: var(--bg-white);
+      max-width: 900px;
+      margin: var(--spacing-xl) auto;
+      padding: var(--spacing-2xl);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+    
+    .page-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 2px solid var(--border);
+    }
+    
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-sm);
+    }
+    
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-xl);
+      margin: var(--spacing-xl) 0;
+    }
+    
+    .activity-card {
+      background: var(--bg-white);
+      padding: var(--spacing-xl);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .activity-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px var(--shadow);
+      border-color: var(--primary);
+    }
+    
+    .activity-icon {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-md);
+      display: block;
+    }
+    
+    .activity-card h3 {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-md);
+      font-family: var(--font-display);
+    }
+    
+    .activity-card p {
+      color: var(--text-medium);
+      line-height: 1.7;
+      margin-bottom: var(--spacing-md);
+    }
+    
+    .activity-details {
+      background: var(--bg-light);
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+      margin-top: var(--spacing-sm);
+    }
+    
+    .activity-details h4 {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: var(--spacing-sm);
+      font-weight: 600;
+    }
+    
+    .activity-details ul {
+      margin-left: var(--spacing-lg);
+      color: var(--text-medium);
+    }
+    
+    .activity-details li {
+      margin-bottom: var(--spacing-xs);
+      line-height: 1.6;
+    }
+    
+    .content-section {
+      margin-bottom: var(--spacing-xl);
+    }
+    
+    .content-section p {
+      color: var(--text-medium);
+      line-height: 1.8;
+      margin-bottom: var(--spacing-md);
+      font-size: 1.0625rem;
+    }
+    
+    .back-button {
+      display: inline-block;
+      margin-top: var(--spacing-xl);
+      padding: var(--spacing-md) var(--spacing-xl);
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      transition: background 0.2s ease;
+      font-size: 1rem;
+    }
+    
+    .back-button:hover {
+      background: var(--primary-dark);
+    }
+    
+    .activity-gallery-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      font-family: var(--font-sans);
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+    
+    .activity-gallery-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="government-bar">
+    <div class="container">
+      <img src="images/gobierno-logo.png" alt="Gobierno Bolivariano de Venezuela - Ministerio del Poder Popular para la Educación" class="government-logo">
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-content">
+      <div class="header-emblem">
+        <img src="images/escudo-trujillo.svg" alt="Escudo del Estado Trujillo" class="emblem-image">
+      </div>
+      <div class="logo">
+        <h1>Escuela Bolivariana Manuela Sáenz</h1>
+        <p class="tagline">Formando ciudadanos de bien - Trujillo, Venezuela</p>
+      </div>
+      <div class="header-flag">
+        <img src="images/bandera1.svg" alt="Bandera del Estado Trujillo" class="flag-image">
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+      <a href="actividades.html" class="nav-link active">Actividades</a>
+      <a href="horario.html" class="nav-link">Horario</a>
+      <a href="contacto.html" class="nav-link">Contacto</a>
+    </div>
+  </nav>
+
+  <main class="content-page">
+    <div class="page-header">
+      <h1 class="page-title">Nuestras Actividades</h1>
+    </div>
+
+    <div class="content-section">
+      <p>
+        En la Escuela Bolivariana Manuela Sáenz ofrecemos una amplia variedad de actividades diseñadas para el desarrollo integral de nuestros estudiantes. Estas actividades complementan la formación académica y promueven habilidades sociales, artísticas y deportivas.
+      </p>
+    </div>
+
+    <div class="activities-grid">
+      <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">⚽</div>
+          <h3>Deportes</h3>
+          <p>Fútbol, baloncesto y atletismo para promover la salud física y el trabajo en equipo.</p>
+          <div class="activity-details">
+            <h4>Detalles de la actividad:</h4>
+            <ul>
+              <li>Incluye: Entrenamiento físico y técnicas deportivas</li>
+              <li>Beneficios: Mejora la coordinación, disciplina y espíritu de equipo</li>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=deportes" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+
+      <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">🎭</div>
+          <h3>Teatro</h3>
+          <p>Talleres de expresión dramática y presentaciones teatrales para desarrollar la creatividad.</p>
+          <div class="activity-details">
+            <h4>Detalles de la actividad:</h4>
+            <ul>
+              <li>Incluye: Técnicas de actuación, improvisación y montaje de obras</li>
+              <li>Beneficios: Desarrolla confianza, expresión oral y creatividad</li>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=teatro" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+
+      <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">🎨</div>
+          <h3>Trabajos Manuales</h3>
+          <p>Clases de pintura, dibujo y manualidades para estimular la expresión artística.</p>
+          <div class="activity-details">
+            <h4>Detalles de la actividad:</h4>
+            <ul>
+              <li>Incluye: Técnicas de pintura, dibujo y reciclaje creativo</li>
+              <li>Beneficios: Estimula la creatividad y motricidad fina</li>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=arte" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+
+      <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">🎵</div>
+          <h3>Música</h3>
+          <p>Iniciación musical, canto e instrumentos para desarrollar el talento musical.</p>
+          <div class="activity-details">
+            <h4>Detalles de la actividad:</h4>
+            <ul>
+              <li>Incluye: Teoría musical, canto, flauta y cuatro</li>
+              <li>Beneficios: Desarrolla el oído musical y la sensibilidad artística</li>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=musica" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+
+      <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">🌱</div>
+          <h3>Manos a la Siembra</h3>
+          <p>Programa de agricultura escolar y educación ambiental en nuestro huerto.</p>
+          <div class="activity-details">
+            <h4>Detalles de la actividad:</h4>
+            <ul>
+              <li>Incluye: Cultivo de hortalizas, compostaje y cuidado del medio ambiente</li>
+              <li>Beneficios: Conciencia ecológica y conexión con la naturaleza</li>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=siembra" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+
+      <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">📖</div>
+          <h3>Historia y Cultura</h3>
+          <p>Conocimiento de nuestra historia local y nacional, y valoración del patrimonio cultural.</p>
+          <div class="activity-details">
+            <h4>Detalles de la actividad:</h4>
+            <ul>
+              <li>Incluye: Investigación histórica y proyectos culturales</li>
+              <li>Beneficios: Fortalece la identidad nacional y el pensamiento crítico</li>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=historia" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+    </div>
+
+     <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">👥</div>
+          <h3>Integración y Convivencia</h3>
+          <p>Promoción de la integración y la convivencia entre los diferentes grupos de la comunidad escolar.</p>
+          <div class="activity-details">
+            <h4>Detalles de la actividad:</h4>
+            <ul>
+              <li>Incluye: Actividades de convivencia, intercambio cultural y trabajo en equipo</li>
+              <li>Beneficios: Fomenta la colaboración y el entendimiento entre los diferentes grupos</li>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=convivencia" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-button">← Volver al Inicio</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 Escuela Bolivariana Manuela Sáenz. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

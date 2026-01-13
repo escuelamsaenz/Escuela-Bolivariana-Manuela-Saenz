@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Registro – Cuenta Maestro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="estilos.css" rel="stylesheet" />
+  </head>
+  <body class="body-gradient">
+    <div class="registro-form-container">
+      <form id="registroForm" class="registro-form">
+        <h2>Cuenta Maestro</h2>
+
+        <label for="usuario">Nombre de usuario:</label>
+        <input type="text" id="usuario" name="usuario" required />
+
+        <label for="clave">Contraseña:</label>
+        <input type="password" id="clave" name="clave" required />
+
+      
+        <button type="submit">Ingresar</button>
+        
+        <div id="mensaje" class="msg"></div>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("registroForm");
+      const mensaje = document.getElementById("mensaje");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault(); // evita recarga de página
+
+        const usuario = form.usuario.value.trim();
+        const clave = form.clave.value.trim();
+
+        // Validación simple del usuario
+        if (usuario === "" || clave === "") {
+          mensaje.textContent = "Por favor, complete todos los campos.";
+          mensaje.className = "msg error";
+          return;
+        }
+
+        // Simulación de registro exitoso
+        if (usuario === "maestro" && clave === "Manuelasaenz_977") {
+          window.location.href = "registro escuela.html";
+        } else {
+          mensaje.textContent = "Credenciales incorrectas.";
+          mensaje.className = "msg error";
+        }
+      });
+    </script>
+  </body>
+</html>

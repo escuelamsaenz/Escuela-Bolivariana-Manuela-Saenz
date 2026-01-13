@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce nuestra misión, visión y valores - Escuela Bolivariana Manuela Sáenz">
+  <title>Sobre Nosotros - Escuela Manuela Sáenz</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+   
+    .content-page {
+      background: var(--bg-white);
+      max-width: 900px;
+      margin: var(--spacing-xl) auto;
+      padding: var(--spacing-2xl);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 6px var(--shadow);
+    }
+    
+    .page-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 2px solid var(--border);
+    }
+    
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-sm);
+    }
+    
+    .content-section {
+      margin-bottom: var(--spacing-xl);
+    }
+    
+    .content-section h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: var(--spacing-md);
+    }
+    
+    .content-section h3 {
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      margin: var(--spacing-lg) 0 var(--spacing-sm);
+    }
+    
+    .content-section p {
+      color: var(--text-medium);
+      line-height: 1.8;
+      margin-bottom: var(--spacing-md);
+      text-align: justify;
+    }
+    
+    .content-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .content-section li {
+      padding: var(--spacing-sm) 0;
+      padding-left: var(--spacing-lg);
+      position: relative;
+      color: var(--text-medium);
+    }
+    
+    .content-section li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    
+    .back-button {
+      display: inline-block;
+      margin-top: var(--spacing-lg);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+    
+    .back-button:hover {
+      background: var(--primary-dark);
+    }
+    
+    .government-logo {
+      height: auto;
+    }
+
+      
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-xl);
+      margin: var(--spacing-xl) 0;
+    }
+    
+    .activity-card {
+      background: var(--bg-white);
+      padding: var(--spacing-xl) var(--spacing-lg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px var(--shadow);
+    }
+    
+    .activity-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px var(--shadow);
+      border-color: var(--primary);
+    }
+    
+    .activity-icon {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-md);
+      display: block;
+    }
+    
+    .activity-card h3 {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-md);
+      font-family: var(--font-display);
+    }
+    
+    .activity-card p {
+      color: var(--text-medium);
+      line-height: 1.7;
+      margin-bottom: var(--spacing-md);
+    }
+    
+    .activity-details {
+      background: var(--bg-light);
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+      margin-top: var(--spacing-sm);
+    }
+    
+    .activity-details h4 {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: var(--spacing-sm);
+      font-weight: 600;
+    }
+    
+    .activity-details ul {
+      margin-left: var(--spacing-lg);
+      color: var(--text-medium);
+    }
+    
+    .activity-details li {
+      margin-bottom: var(--spacing-xs);
+      line-height: 1.6;
+    }
+    
+    .content-section {
+      margin-bottom: var(--spacing-xl);
+      font-style: italic;
+    }
+    
+    .content-section p {
+      color: var(--text-medium);
+      line-height: 1.8;
+      margin-bottom: var(--spacing-md);
+      font-size: 1.0625rem;
+      
+    }
+    
+    .back-button {
+      display: inline-block;
+      margin-top: var(--spacing-xl);
+      padding: var(--spacing-md) var(--spacing-xl);
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      transition: background 0.2s ease;
+      font-size: 1rem;
+    }
+    
+    .back-button:hover {
+      background: var(--primary-dark);
+    }
+    
+    .activity-gallery-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      font-family: var(--font-sans);
+      text-align: center;
+      text-decoration: none;
+      display: block;
+
+      margin: var(--spacing-md) auto 0 auto;
+      margin-bottom: var(--spacing-md);
+
+
+    }
+    
+    .activity-gallery-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      
+    }
+
+
+  </style>
+  </style>
+</head>
+<body>
+  <div class="government-bar">
+    <div class="container">
+      <img src="images/gobierno-logo.png" alt="Gobierno Bolivariano de Venezuela - Ministerio del Poder Popular para la Educación" class="government-logo">
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-content">
+      <div class="header-emblem">
+       
+        <img src="images/escudo-trujillo.svg" alt="Escudo del Estado Trujillo" class="emblem-image">
+      </div>
+      <div class="logo">
+        <h1>Escuela Bolivariana Manuela Sáenz</h1>
+        <p class="tagline">Formando ciudadanos de bien - Trujillo, Venezuela</p>
+      </div>
+      <div class="header-flag">
+        <img src="images/bandera1.svg" alt="Bandera del Estado Trujillo" class="flag-image">
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <a href="sobre_nosotros.html" class="nav-link active">Sobre Nosotros</a>
+      <a href="actividades.html" class="nav-link">Actividades</a>
+      <a href="horario.html" class="nav-link">Horario</a>
+      <a href="contacto.html" class="nav-link">Contacto</a>
+    </div>
+  </nav>
+
+  
+
+  <main class="content-page">
+    <div class="page-header">
+      <h1 class="page-title">Sobre Nosotros</h1>
+    </div>
+
+     <div class="activity-card-wrapper">
+        <div class="activity-card">
+          <div class="activity-icon">🏫</div>
+          <h3>Instalaciones</h3>
+          <div class="activity-details">
+            <ul>
+          <p>Conoce nuestras Instalaciones al servicio de la educación básica y la comunidad escolar</p>
+            </ul>
+          </div>
+        </div>
+        <a href="galeria.html?actividad=instalaciones" class="activity-gallery-btn">Ver Galería de Fotos</a>
+      </div>
+
+
+    <div class="content-section">
+      <h2>Nuestra Misión</h2>
+      <p>
+        Coordinar acciones académicas, pedagógicas y comunitarias en todos los espacios educativos donde se construyan conocimientos y saberes en el marco de la diversidad que hacen posible la convivencia escolar, familiar y comunitaria basada en el amor, la responsabilidad, tolerancia, honestidad y respeto a los derechos humanos como patrimonio fundamental de la sociedad, para la formación de ciudadanos intelectuales y líderes en la transformación sociocultural y técnico científico de manera mancomunada con la familia y organizaciones sociales.
+      </p>
+    </div>
+
+    <div class="content-section">
+      <h2>Nuestra Visión</h2>
+      <p>
+        Lograr la consolidación de conocimientos adaptados a la realidad; a través de la integración de todos los actores educativos involucrados, promoviendo estrategias didácticas y pedagógicas con miras a la formación integral de individuos para enfrentar la vida; con comportamientos democráticos, de pensamientos crítico, éticos y morales en una permanente interrelación con la comunidad en procura de una sociedad justa, libre, participativa y protagónica capaz de participar activa, consciente y solidariamente a través de la puesta en práctica de valores.
+      </p>
+    </div>
+
+     <div class="content-section">
+      <h2>Nuestra Historia</h2>
+      <p>
+Según reseñas de viejos pobladores, aproximadamente para el año 1957 se crea
+la primera escuela ubicada en la parte alta de este barrio, la cual dirigía la docente
+Nelly Cadenas; a medida que iba aumentando la población escolar, en el año
+1970, se hizo necesaria la fundación de otros grados, ubicados en diferentes
+casas de la comunidad: familias Valera, Araujo, García, Canelones.
+Posteriormente fueron mudados éstos salones a otro sitio (familia Aldana). Para el
+año 1984 cuando se logra la construcción de una escuela tipo R-3. Finalmente, en
+el año 1985 la Escuela del barrio San Isidro de Trujillo, fue bautizada con el
+nombre de ESCUELA CONCENTRADA “MANUELA SÁENZ”. En el año 2002 el
+señor Antonio Aldana, dona la construcción de varios espacios, (específicamente
+los que se encuentra al sur de la institución). El 20 de junio del año 2006 la
+institución pasó a ESCUELA BOLIVARIANA “MANUELA SÁENZ”; denominación
+que se ha exhibido con orgullo. Para el año 2016, a través de la circular N003013, emanada por el MPPE, se crearon los circuitos educativos, considerando
+el punto y circulo, en este sentido la Escuela Manuela Sáenz es una de las
+instituciones que formo parte del circuito educativo N 4, llamado Manuela Sáenz,
+el cual estuvo conformado por 10 instituciones educativas. Para el año 2023 el
+MPPE realiza la creación del centro de Desarrollo por la Calidad Educativa de la Parroquia Chiquinquirá del Municipio Trujillo, estado Trujillo.       </p>
+    </div>
+
+    <div class="content-section">
+      <h3>Nuestros Valores</h3>
+      <ul>
+        <li>Respeto mutuo y dignidad humana</li>
+        <li>Responsabilidad y compromiso</li>
+        <li>Trabajo en equipo y colaboración</li>
+        <li>Honestidad e integridad</li>
+        <li>Tolerancia y diversidad</li>
+        <li>Amor por el aprendizaje</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2>Nuestro Personal</h2>
+      <p>
+        Contamos con un equipo dedicado de docentes y personal administrativo comprometidos con la excelencia educativa y el bienestar de nuestros estudiantes.
+      </p>
+      <h1>24</h1>
+      <p>Docentes comprometidos con la educación</p>
+      <h1>55</h1>
+      <p>Estudiantes aprox por año escolar</p>
+      <h1>10</h1>
+    <p>Alumnos max por sección</p>
+    </div>
+
+    <a href="index.html" class="back-button">← Volver al Inicio</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 Escuela Bolivariana Manuela Sáenz. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
